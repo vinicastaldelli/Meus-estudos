@@ -34,6 +34,79 @@
 
 import tkinter as tk
 
+class Contato:
+    def __init__(self, nome, telefone):
+        self.nome = nome
+        self.telefone = telefone
+
+    @property
+    def nome(self):
+        return self._nome
+
+    @nome.setter
+    def nome(self, valor):
+        valor = valor.strip()
+        if valor == "":
+            raise ValueError("O nome não pode ficar vazio.")
+        self._nome = valor
+
+    @property
+    def telefone(self):
+        return self._telefone
+
+    @telefone.setter
+    def telefone(self, valor):
+        valor = valor.strip()
+        if len(valor) < 8:
+            raise ValueError("O telefone precisa de pelo menos 8 caracteres.")
+        self._telefone = valor
+
+    def __str__(self):
+        return f"{self.nome} ({self.telefone})"
+
+class App(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("Agenda")
+        self.contatos = []
+
+        self.rotulo_nome = tk.Label(self, text="Nome:")
+        self.rotulo_nome.grid(row=0, column=0, sticky="e", padx=5, pady=5)
+        self.campo_nome = tk.Entry(self, width=25)
+        self.campo_nome.grid(row=0, column=1, padx=5, pady=5)
+
+        self.rotulo_telefone = tk.Label(self, text="Telefone:")
+        self.rotulo_telefone.grid(row=1, column=0, sticky="e", padx=5, pady=5)
+        self.campo_telefone = tk.Entry(self, width=25)
+        self.campo_telefone.grid(row=1, column=1, padx=5, pady=5)
+
+        self.botao = tk.Button(self, text="Salvar", command=self.salvar)
+        self.botao.grid(row=2, column=0, columnspan=2)
+
+        self.status = tk.Label(self, text="")
+        self.status.grid(row=3, column=0, columnspan=2, padx=5, pady=5)
+        self.total = tk.Label(self, text="Contatos: 0")
+        self.total.grid(row=4, column=0, columnspan=2, padx=5, pady=5)
+
+    def salvar(self):
+        try:
+            contato = Contato(
+                self.campo_nome.get(),
+                self.campo_telefone.get()
+            )
+        except ValueError as erro:
+            self.status.config(text=str(erro), fg="red")
+            return
+
+        self.contatos.append(contato)
+        self.status.config(text=f"Salvo: {contato}", fg="green")
+        self.total.config(text=f"Contatos: {len(self.contatos)}")
+        self.campo_nome.delete(0, tk.END)
+        self.campo_telefone.delete(0, tk.END)
+
+app = App()
+app.mainloop()
+
 # ============================================================
 # PARA ENTREGAR
 # 1. Faça os testes na janela. Deu erro? Entregue mesmo assim: vale a tentativa.

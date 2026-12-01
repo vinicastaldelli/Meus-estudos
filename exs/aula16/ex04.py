@@ -30,6 +30,51 @@
 
 import tkinter as tk
 
+class App(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("IMC")
+
+        self.rotulo_peso = tk.Label(self, text="Peso (kg):")
+        self.rotulo_peso.grid(row=0, column=0)
+        self.campo_peso = tk.Entry(self)
+        self.campo_peso.grid(row=0, column=1)
+
+        self.rotulo_altura = tk.Label(self, text="Altura (m):")
+        self.rotulo_altura.grid(row=1, column=0)
+        self.campo_altura = tk.Entry(self)
+        self.campo_altura.grid(row=1, column=1)
+
+        self.botao = tk.Button(self, text="Calcular", command=self.calcular)
+        self.botao.grid(row=2, column=0, columnspan=2)
+
+        self.resultado = tk.Label(self, text="")
+        self.resultado.grid(row=3, column=0, columnspan=2)
+
+    def calcular(self):
+        try:
+            peso = float(self.campo_peso.get())
+            altura = float(self.campo_altura.get())
+        except ValueError:
+            self.resultado.config(
+                text="Digite números, como 70.5 e 1.75",
+                fg="red"
+            )
+            return
+
+        if altura <= 0:
+            self.resultado.config(
+                text="A altura tem que ser maior que zero.",
+                fg="red"
+            )
+            return
+
+        imc = peso / (altura * altura)
+        self.resultado.config(text=f"IMC: {imc:.1f}", fg="green")
+
+app = App()
+app.mainloop()
+
 # ============================================================
 # PARA ENTREGAR
 # 1. Faça os testes na janela. Deu erro? Entregue mesmo assim: vale a tentativa.

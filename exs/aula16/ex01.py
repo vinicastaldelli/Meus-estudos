@@ -25,10 +25,26 @@
 
 import tkinter as tk
 
-
 class App(tk.Tk):
-    pass  # apague este pass quando escrever o __init__
+    def __init__(self):
+        super().__init__()
+        self.title("Check-in do show")
+        self.rotulo = tk.Label(self, text="Seu nome:")
+        self.rotulo.grid(row=0, column=0)
+        self.campo_nome = tk.Entry(self, width=25)
+        self.campo_nome.grid(row=0, column=1)
+        self.botao = tk.Button(self, text="Entrar", command=self.entrar)
+        self.botao.grid(row=1, column=0, columnspan=2)
+        self.mensagem = tk.Label(self, text="")
+        self.mensagem.grid(row=2, column=0, columnspan=2)
 
+    def entrar(self):
+        nome = self.campo_nome.get().strip()
+
+        if not nome:
+            self.mensagem.config(text="Digite o seu nome.", fg="red")
+        else:
+            self.mensagem.config(text=f"Entrada liberada: {nome}", fg="green")
 
 # ===== ABRIR A JANELA (não altere estas linhas) =====
 app = App()

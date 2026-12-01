@@ -21,7 +21,6 @@
 
 import tkinter as tk
 
-
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -34,13 +33,34 @@ class App(tk.Tk):
         self.rotulo_pessoas.grid(row=1, column=0, sticky="e", padx=5, pady=5)
         self.campo_pessoas = tk.Entry(self, width=10)
         self.campo_pessoas.grid(row=1, column=1, padx=5, pady=5)
-        # crie aqui o self.botao, na linha 2
-
+        self.botao = tk.Button(self, text="Calcular", command=self.calcular)
+        self.botao.grid(row=2, column=0, columnspan=2)
         self.resultado = tk.Label(self, text="")
         self.resultado.grid(row=3, column=0, columnspan=2, padx=5, pady=5)
 
-    # escreva aqui o método calcular
+    def calcular(self):
+        try:
+            valor = float(self.campo_valor.get())
+            pessoas = int(self.campo_pessoas.get())
+        except ValueError:
+            self.resultado.config(
+                text="Digite números, como 90.50 e 3",
+                fg="red"
+            )
+            return
 
+        if pessoas < 1:
+            self.resultado.config(
+                text="Precisa de pelo menos 1 pessoa.",
+                fg="red"
+            )
+            return
+
+        por_pessoa = valor / pessoas
+        self.resultado.config(
+            text=f"Cada um paga R$ {por_pessoa:.2f}",
+            fg="green"
+        )
 
 # ===== ABRIR A JANELA (não altere estas linhas) =====
 app = App()

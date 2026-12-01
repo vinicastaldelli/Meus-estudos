@@ -26,7 +26,6 @@
 
 import tkinter as tk
 
-
 class Filme:
     def __init__(self, titulo, nota):
         self.titulo = titulo
@@ -55,7 +54,6 @@ class Filme:
     def __str__(self):
         return f"{self.titulo} ({self.nota:.1f})"
 
-
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -69,13 +67,34 @@ class App(tk.Tk):
         self.rotulo_nota.grid(row=1, column=0, sticky="e", padx=5, pady=5)
         self.campo_nota = tk.Entry(self, width=20)
         self.campo_nota.grid(row=1, column=1, padx=5, pady=5)
-        # crie aqui o self.botao, na linha 2
-
+        self.botao = tk.Button(self, text="Salvar", command=self.salvar)
+        self.botao.grid(row=2, column=0, columnspan=2)
         self.status = tk.Label(self, text="")
         self.status.grid(row=3, column=0, columnspan=2, padx=5, pady=5)
 
-    # escreva aqui o método salvar
+    def salvar(self):
+        try:
+            nota = float(self.campo_nota.get())
+        except ValueError:
+            self.status.config(
+                text="A nota tem que ser um número, como 7.5",
+                fg="red"
+            )
+            return
 
+        try:
+            filme = Filme(self.campo_titulo.get(), nota)
+        except ValueError as erro:
+            self.status.config(text=str(erro), fg="red")
+            return
+
+        self.filmes.append(filme)
+        self.status.config(
+            text=f"Salvo: {filme}. Total: {len(self.filmes)}",
+            fg="green"
+        )
+        self.campo_titulo.delete(0, tk.END)
+        self.campo_nota.delete(0, tk.END)
 
 # ===== ABRIR A JANELA (não altere estas linhas) =====
 app = App()
